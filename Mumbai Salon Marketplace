@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlamHub AI - Mumbai Salon Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#f8f5ff}
+header{position:sticky;top:0;background:rgba(124,58,237,.95);color:#fff;padding:15px 5%;display:flex;justify-content:space-between;z-index:99}
+.hero{height:90vh;background:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600') center/cover;display:flex;align-items:center;justify-content:center;position:relative}
+.hero:before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.hero div{position:relative;color:#fff;text-align:center;animation:fade 1.2s}
+@keyframes fade{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.btn{background:#fff;color:#7c3aed;padding:14px 28px;border-radius:30px;text-decoration:none;display:inline-block;margin:8px;font-weight:bold}
+.section{padding:70px 5%}
+h2{text-align:center;color:#7c3aed;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.1);transition:.3s}
+.card:hover{transform:translateY(-10px)}
+.card img{width:100%;height:220px;object-fit:cover}
+.pad{padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.stat{background:#fff;padding:25px;border-radius:18px;text-align:center}
+.stat h3{font-size:34px;color:#7c3aed}
+.box{background:#fff;padding:25px;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,.1)}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+button{background:#7c3aed;color:white;border:none;padding:12px 20px;border-radius:10px}
+.review img{width:70px;height:70px;border-radius:50%}
+footer{background:#111;color:#fff;text-align:center;padding:30px}
+.ticker{background:#ec4899;color:#fff;padding:10px;text-align:center}
+</style></head><body>
+<div class='ticker'>🔥 Live: Priya booked Bridal Makeup • Riya booked Hair Spa • Neha booked Facial</div>
+<header><h1>GlamHub AI</h1><div>Mumbai Salon Marketplace</div></header>
+
+<section class='hero'>
+<div>
+<h1 style='font-size:64px'>Beauty Meets Artificial Intelligence</h1>
+<p>Discover • Compare • Book • Transform</p><br>
+<a class='btn' href='#salons'>Explore Salons</a>
+<a class='btn' href='#ai'>AI Assistant</a>
+</div></section>
+
+<section class='section'>
+<h2>Marketplace Growth</h2>
+<div class='stats'>
+<div class='stat'><h3>500+</h3><p>Partner Salons</p></div>
+<div class='stat'><h3>25K+</h3><p>Bookings</p></div>
+<div class='stat'><h3>98%</h3><p>Satisfaction</p></div>
+<div class='stat'><h3>₹1.2Cr+</h3><p>Revenue</p></div>
+</div></section>
+
+<section class='section' id='salons'>
+<h2>Featured Salons</h2>
+<div class='grid'>
+<div class='card'><img src='https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200'><div class='pad'><h3>Luxury Beauty Studio</h3><p>⭐⭐⭐⭐⭐ 4.9</p></div></div>
+<div class='card'><img src='https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1200'><div class='pad'><h3>Glamour Hub</h3><p>⭐⭐⭐⭐⭐ 4.8</p></div></div>
+<div class='card'><img src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200'><div class='pad'><h3>Mumbai Lounge</h3><p>⭐⭐⭐⭐⭐ 4.7</p></div></div>
+<div class='card'><img src='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1200'><div class='pad'><h3>Royal Bridal</h3><p>⭐⭐⭐⭐⭐ 5.0</p></div></div>
+</div></section>
+
+<section class='section' id='ai'>
+<h2>AI Beauty Assistant</h2>
+<div class='box'>
+<input id='q' placeholder='Need bridal makeup under ₹5000'>
+<button onclick='askAI()'>Ask AI</button>
+<div id='ans' style='margin-top:15px'></div>
+</div></section>
+
+<section class='section'>
+<h2>Beauty Match Score</h2>
+<div class='box'>
+<select><option>Dry Skin</option><option>Oily Skin</option></select>
+<select><option>Curly Hair</option><option>Straight Hair</option></select>
+<button onclick='score()'>Generate Score</button>
+<div id='score'></div>
+</div></section>
+
+<section class='section'>
+<h2>Customer Reviews</h2>
+<div class='grid'>
+<div class='box review'><img src='https://randomuser.me/api/portraits/women/44.jpg'><h3>Priya</h3><p>⭐⭐⭐⭐⭐ Amazing bridal makeover.</p></div>
+<div class='box review'><img src='https://randomuser.me/api/portraits/women/68.jpg'><h3>Riya</h3><p>⭐⭐⭐⭐⭐ Perfect AI suggestions.</p></div>
+<div class='box review'><img src='https://randomuser.me/api/portraits/women/32.jpg'><h3>Neha</h3><p>⭐⭐⭐⭐⭐ Easy booking process.</p></div>
+</div></section>
+
+<section class='section'>
+<h2>Book Appointment</h2>
+<div class='box'>
+<input placeholder='Name'><input placeholder='Email'>
+<input type='date'>
+<button onclick='book()'>Book Now</button>
+<div id='book'></div>
+</div></section>
+
+<footer>© 2026 GlamHub AI • AI Startup </footer>
+
+<script>
+function askAI(){
+ans.innerHTML="<h3>🤖 Recommendation</h3><p>Luxury Beauty Studio</p><p>Match Score: 94%</p><p>Budget Fit: Excellent</p>";
+}
+function score(){
+document.getElementById('score').innerHTML="<h3>Beauty Match Score: "+(90+Math.floor(Math.random()*10))+"%</h3>";
+}
+function book(){
+document.getElementById('book').innerHTML="<h3>✅ Appointment Confirmed</h3>";
+}
+</script>
+</body></html>
